@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ConsoleConnect - Game Console Internet Troubleshooter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">eGain take-home prototype</p>
+        <h1>ConsoleConnect</h1>
+        <p class="subtitle">A friendly support bot that helps players get a console back online without sounding like a script.</p>
+      </div>
+      <div class="status-card" aria-label="Troubleshooting progress">
+        <span class="status-label">Current path</span>
+        <strong id="pathLabel">Waiting for console</strong>
+        <div class="progress"><span id="progressBar" style="width: 10%"></span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <section class="chat-panel" aria-label="Chatbot conversation">
+        <div class="chat-header">
+          <div class="bot-avatar">🎮</div>
+          <div>
+            <h2>Checkpoint Assistant</h2>
+            <p>Online console troubleshooting</p>
+          </div>
+        </div>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <form id="chatForm" class="composer" autocomplete="off">
+          <input id="userInput" type="text" placeholder="Type a reply, like 'Xbox' or 'other devices work'" aria-label="Your message" />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="helper-panel">
+        <h3>Session notes</h3>
+        <p class="helper-copy">The bot builds a mini support ticket as it troubleshoots, so escalation feels prepared instead of frustrating.</p>
+        <dl id="summaryList">
+          <div><dt>Console</dt><dd id="summaryConsole">Not selected</dd></div>
+          <div><dt>Likely cause</dt><dd id="summaryCause">Unknown</dd></div>
+          <div><dt>Last action</dt><dd id="summaryAction">No action yet</dd></div>
+        </dl>
+        <button id="restartBtn" class="ghost-button" type="button">Restart demo</button>
+      </aside>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
